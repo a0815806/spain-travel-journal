@@ -1,9 +1,9 @@
 {
   "name": "Spain Travel Journal",
-  "short_name": "Spain Trip",
+  "short_name": "Spain Journal",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f5f4ef",
-  "theme_color": "#24352f",
+  "theme_color": "#26362f",
   "lang": "zh-Hant"
 }

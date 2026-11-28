@@ -1,43 +1,255 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24352f"><link rel="manifest" href="manifest.json"><title>Spain Travel Journal</title><style>
-:root{--ink:#24352f;--muted:#718078;--bg:#f5f4ef;--line:#e6e8e2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--ink);color:white;padding:18px}h1{font:36px Georgia;margin:25px 0 5px}.muted{color:var(--muted);font-size:12px}.hero{border:1px dashed #ffffff70;border-radius:15px;margin-top:18px;padding:24px;text-align:center;position:relative;min-height:130px}.hero img{width:100%;height:150px;object-fit:cover;display:none}.hero.has img{display:block}.hero.has .hint{display:none}main{max-width:850px;margin:auto;padding:16px 14px 80px}.note{background:#e9eee8;border-radius:12px;padding:11px;font-size:12px;color:#52645a;margin-bottom:14px}nav{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}button{cursor:pointer;border-radius:11px;padding:9px 12px;border:1px solid var(--line);background:white;color:var(--ink)}nav button{white-space:nowrap;border-radius:30px}nav button.active,.primary{background:var(--ink);color:white;border-color:var(--ink)}section{display:none}section.active{display:block}.head{display:flex;align-items:center;justify-content:space-between;margin:12px 0}h2{font:26px Georgia;margin:0}h3{margin:0 0 8px;font-size:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0;box-shadow:0 6px 20px #26362c08}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{font:25px Georgia}.small{font-size:12px;color:var(--muted)}label{display:block;font-size:12px;color:var(--muted);margin-top:7px}input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0 9px;font:inherit}textarea{min-height:70px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.danger{color:#a43e34}.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}.row{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.row input{width:auto}.modal{display:none;position:fixed;inset:0;background:#15231dcc;z-index:3;align-items:end;justify-content:center;padding:10px}.modal.show{display:flex}.sheet{background:var(--bg);padding:17px;border-radius:18px;width:min(680px,100%);max-height:90vh;overflow:auto}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}.full{grid-column:1/-1}footer{text-align:center;color:#929b94;font-size:11px;padding:20px}@media(min-width:650px){.modal{align-items:center}.grid{grid-template-columns:repeat(4,1fr)}}
-</style></head><body><header><div class="small" style="color:#d5ddd6">TRAVEL JOURNAL · PRIVATE ON DEVICE</div><h1>Spain, slowly.</h1><div style="color:#d5ddd6;font-size:13px">30 Dec 2026 — 09 Jan 2027 · 2 travellers</div><div class="hero" id="hero"><img id="heroImg"><div class="hint">＋ 加入自己的旅程封面照片<br><span class="small" style="color:#d5ddd6">只儲存在這台裝置</span><input id="heroFile" type="file" accept="image/*"></div></div></header><main>
-<div class="note">離線優先。資料只存在這台裝置的瀏覽器；請定期匯出加密備份。網站網址不是私人登入頁面，但其他人開啟網址不會看到你裝置內的旅行資料。</div>
-<nav id="nav"><button class="active" data-tab="home">總覽</button><button data-tab="itinerary">行程</button><button data-tab="tickets">票券文件</button><button data-tab="stays">住宿</button><button data-tab="places">地點地圖</button><button data-tab="budget">預算支出</button><button data-tab="todo">清單</button><button data-tab="backup">備份設定</button></nav>
-<section id="home" class="active"><div class="head"><h2>旅程總覽</h2><span class="small">YOUR TRIP</span></div><div class="grid"><div class="card"><div class="stat">11</div><div class="small">旅行天數</div></div><div class="card"><div class="stat">2</div><div class="small">旅伴人數</div></div><div class="card"><div class="stat" id="tc">0</div><div class="small">票券／文件</div></div><div class="card"><div class="stat" id="spentHome">£0</div><div class="small">已記錄支出</div></div></div><div class="card"><h3>暫定城市路線</h3><div id="routeText">Madrid → Seville → Granada → Málaga</div><p class="small">可在每日行程新增、修改實際安排。</p></div><div class="card"><h3>出發前提醒</h3><div class="small">• 下載所有機票、車票、住宿確認文件<br>• 加入 Google Maps 清單分享連結<br>• 重要票券另存手機檔案</div></div><div class="card"><h3>緊急聯絡資料</h3><div id="emView" class="small">尚未新增</div><button onclick="tab('backup')">編輯聯絡資料</button></div></section>
-<section id="itinerary"><div class="head"><h2>每日行程</h2><button class="primary" onclick="form('itinerary')">＋ 新增</button></div><div id="itineraryList"></div></section>
-<section id="tickets"><div class="head"><h2>票券與文件</h2><button class="primary" onclick="form('tickets')">＋ 新增</button></div><p class="small">可存訂位代碼、PDF、圖片或截圖。附件保存在本機瀏覽器。</p><div id="ticketsList"></div></section>
-<section id="stays"><div class="head"><h2>住宿資訊</h2><button class="primary" onclick="form('stays')">＋ 新增</button></div><div class="note">門鎖密碼等敏感資料只存在本機瀏覽器。請使用手機鎖定，避免在共用裝置儲存。</div><div id="staysList"></div></section>
-<section id="places"><div class="head"><h2>收藏地點</h2><button class="primary" onclick="form('places')">＋ 新增</button></div><p class="small">不載入地圖、不使用 Maps API。只儲存地址和連結，點擊時才開啟 Google Maps。</p><div id="placesList"></div></section>
-<section id="budget"><div class="head"><h2>預算與支出</h2><button class="primary" onclick="form('budget')">＋ 記一筆</button></div><div class="grid"><div class="card"><div class="stat" id="total">£0</div><div class="small">總支出 GBP</div></div><div class="card"><div class="stat" id="share">£0</div><div class="small">兩人均分／人</div></div></div><div id="budgetList"></div></section>
-<section id="todo"><div class="head"><h2>出發清單</h2><button class="primary" onclick="form('todo')">＋ 新增</button></div><div class="card"><div id="progress" class="small">0 / 0 完成</div><div id="todoList"></div></div></section>
-<section id="backup"><div class="head"><h2>備份與設定</h2></div><div class="card"><h3>手動加密備份</h3><p class="small">匯出加密檔，換手機時用同一密碼匯入。忘記密碼無法還原。</p><label>備份密碼（至少 10 字元）</label><input id="pass" type="password" autocomplete="new-password"><button class="primary" onclick="exportData()">下載加密備份</button><label>選擇備份檔</label><input id="backupFile" type="file" accept=".tripbackup"><button onclick="importData()">匯入並取代目前資料</button></div><div class="card"><h3>緊急聯絡資料</h3><label>聯絡人／關係</label><input id="emName"><label>電話</label><input id="emPhone"><label>備註／保險資訊</label><textarea id="emNote"></textarea><button class="primary" onclick="saveEmergency()">儲存</button></div><div class="card"><h3>隱私與費用</h3><div class="small">不使用付費 API、付費資料庫、追蹤工具或登入服務；不要求信用卡、不設定自動扣款。資料與附件留在本機 IndexedDB。GitHub Pages 只提供網站程式，網址本身不是登入保護的私人網站。瀏覽器資料可能被清除，請定期備份。地圖只在你點擊連結時才開啟。</div><button class="danger" onclick="clearAll()">清除本機全部旅行資料</button></div></section><footer>Made for slow travel · Offline-ready</footer></main>
-<div class="modal" id="modal"><div class="sheet"><div class="head"><h3 id="formTitle">新增</h3><button onclick="closeForm()">關閉</button></div><div id="formBody"></div></div></div>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26362f">
+<meta name="description" content="Private offline travel journal">
+<link rel="manifest" href="./manifest.json">
+<title>Spain · Travel Journal</title>
+<style>
+:root{--ink:#26362f;--ink2:#46564d;--muted:#7a847d;--paper:#f5f4ef;--white:#fff;--line:#e4e5de;--sage:#e8ede6;--accent:#a66b4e;--soft:#f0eee7;--danger:#a94438;--shadow:0 4px 18px rgba(35,48,40,.045)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}
+.app-header{background:var(--ink);color:#f8f7f1;padding:18px 20px 22px}.header-inner,.main{max-width:1120px;margin:auto}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#c6d0c6}.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.header-actions{display:flex;gap:7px}.icon-button{border:1px solid #ffffff3a;background:transparent;color:inherit;border-radius:9px;padding:7px 10px}.hero-row{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:end;margin-top:22px}.hero-title{font:clamp(36px,6vw,62px)/.98 Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;margin:0 0 10px}.hero-sub{color:#d2dbd2;font-size:12px;letter-spacing:.04em}.cover{height:154px;border-radius:3px;overflow:hidden;background:#52665a;position:relative;border:1px solid #ffffff20}.cover img{width:100%;height:100%;object-fit:cover;display:none}.cover.has-image img{display:block}.cover-placeholder{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#e5ebe3;font:italic 18px Georgia;padding:16px}.cover.has-image .cover-placeholder{display:none}.cover input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.main{padding:18px 18px 100px}.notice{font-size:11px;color:var(--ink2);background:#e9ede6;border-left:3px solid #8b9a8c;padding:9px 12px;margin-bottom:14px}
+.nav{display:flex;gap:4px;overflow:auto;padding:0 0 13px;border-bottom:1px solid var(--line);scrollbar-width:none}.nav button{border:0;background:transparent;color:var(--muted);padding:9px 11px;white-space:nowrap;border-bottom:2px solid transparent;font-size:12px}.nav button.active{color:var(--ink);border-color:var(--accent);font-weight:650}
+.view{display:none;padding-top:18px}.view.active{display:block}.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 17px}.view-title{font:30px/1.1 Georgia,serif;font-weight:400;margin:0}.view-kicker{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}.subtle{font-size:12px;color:var(--muted)}.primary{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:4px;padding:9px 13px;font-size:12px}.secondary{background:transparent;border:1px solid #cfd4cc;color:var(--ink);border-radius:4px;padding:8px 11px;font-size:12px}.danger{color:var(--danger)}.small-button{font-size:11px;padding:5px 8px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metric{background:var(--white);border:1px solid var(--line);padding:13px 14px;min-height:82px}.metric-value{font:25px Georgia,serif}.metric-label{font-size:10px;color:var(--muted);margin-top:3px}.panel{background:var(--white);border:1px solid var(--line);padding:15px;margin:10px 0;box-shadow:var(--shadow);min-width:0}.panel-title{font:19px Georgia,serif;margin:0 0 11px}.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.route-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font:16px Georgia,serif}.route-line .arrow{color:#a3aaa2}.list{display:flex;flex-direction:column}.record{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.record:last-child{border-bottom:0}.record-date{min-width:49px;background:var(--soft);padding:7px 5px;text-align:center;font:17px Georgia,serif}.record-date small{display:block;font:9px sans-serif;color:var(--muted);letter-spacing:.08em}.record-main{flex:1;min-width:0}.record-title{font-weight:650;font-size:13px}.record-meta{font-size:11px;color:var(--muted);margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}.record-actions{display:flex;gap:5px;flex-wrap:wrap}.tag{display:inline-block;border:1px solid var(--line);padding:2px 6px;font-size:9px;color:var(--muted);border-radius:2px;margin-right:4px}.tag.green{background:#edf2eb;color:#4d6654;border-color:#dbe5d9}.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:12px}.empty strong{display:block;color:var(--ink);font:18px Georgia,serif;margin-bottom:5px}
+.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{max-width:220px;margin:0}.field{margin:0 0 11px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 4px}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:9px 10px;border:1px solid #dfe2db;background:#fff;border-radius:3px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#829384;box-shadow:0 0 0 2px #82938420}.field textarea{min-height:76px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 11px}.field.full{grid-column:1/-1}.form-hint{font-size:10px;color:var(--muted);margin:-4px 0 10px}.modal{display:none;position:fixed;inset:0;background:#1b2821b8;z-index:10;align-items:flex-end;justify-content:center;padding:10px}.modal.open{display:flex}.modal-sheet{background:var(--paper);width:min(720px,100%);max-height:92vh;overflow:auto;padding:18px;border-radius:5px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.modal-head h3{font:24px Georgia,serif;margin:0}.form-footer{display:flex;gap:8px;justify-content:flex-end;padding-top:7px;border-top:1px solid var(--line)}
+.check-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}.check-row input{margin-top:4px}.check-row.done .check-text{text-decoration:line-through;color:#9aa39b}.progress{height:5px;background:#e8ebe5;margin:9px 0 14px}.progress span{height:100%;display:block;background:#849787;width:0}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;font-size:11px}.data-table th{text-align:left;color:var(--muted);font-weight:500;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}.data-table td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.data-table tr:last-child td{border-bottom:0}.bottom-nav{display:none}.status{font-size:10px;color:#d5dfd5}.file-link{font-size:11px;color:#516b57;text-decoration:underline;cursor:pointer}.muted-link{color:#63766a;text-decoration:underline;overflow-wrap:anywhere}
+footer{text-align:center;color:#9ba39b;font-size:10px;padding:24px 0}
+@media(max-width:720px){.app-header{padding:15px 15px 17px}.hero-row{grid-template-columns:1fr;gap:13px;margin-top:17px}.cover{height:110px}.hero-title{font-size:43px}.main{padding:14px 13px 90px}.nav{display:none}.bottom-nav{display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fbfaf6;border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));justify-content:space-around;overflow:auto}.bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:9px;padding:6px 5px;min-width:48px}.bottom-nav button.active{color:var(--ink);font-weight:700}.bottom-nav span{display:block;font-size:17px;line-height:1.2;margin-bottom:2px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.three-col{grid-template-columns:repeat(2,minmax(0,1fr))}.view-head{align-items:center}.view-title{font-size:27px}.modal{align-items:flex-end;padding:0}.modal-sheet{border-radius:10px 10px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:94vh}.record-actions{flex-direction:column}.record-date{min-width:43px}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.record{gap:8px}.record-actions{max-width:65px}}
+</style>
+</head>
+<body>
+<header class="app-header">
+ <div class="header-inner">
+  <div class="header-top">
+   <div><div class="eyebrow">Private travel journal · 2026 / 27</div><div class="status" id="connectionStatus">LOCAL STORAGE · CHECKING</div></div>
+   <div class="header-actions"><button class="icon-button" id="quickBackup" title="Backup">↧ Backup</button></div>
+  </div>
+  <div class="hero-row">
+   <div><h1 class="hero-title">Spain, slowly.</h1><div class="hero-sub">30 DECEMBER 2026 — 09 JANUARY 2027 &nbsp;·&nbsp; 2 TRAVELLERS</div></div>
+   <div class="cover" id="cover"><img id="coverImage" alt="Trip cover"><div class="cover-placeholder">A journey through Spain<br><small style="font:10px sans-serif;opacity:.7">Tap to add your own photograph</small></div><input id="coverUpload" type="file" accept="image/*" aria-label="Upload cover photo"></div>
+  </div>
+ </div>
+</header>
+<main class="main">
+ <div class="notice">OFFLINE FIRST · Your travel records stay in this browser on this device. Export an encrypted backup regularly. This website URL is public; local records are not uploaded.</div>
+ <nav class="nav" id="topNav"></nav>
+ <section class="view active" id="view-overview"></section>
+ <section class="view" id="view-itinerary"></section>
+ <section class="view" id="view-transport"></section>
+ <section class="view" id="view-stays"></section>
+ <section class="view" id="view-places"></section>
+ <section class="view" id="view-expenses"></section>
+ <section class="view" id="view-documents"></section>
+ <section class="view" id="view-checklist"></section>
+ <section class="view" id="view-settings"></section>
+ <footer>SPAIN TRAVEL JOURNAL · MADE FOR THE JOURNEY</footer>
+</main>
+<nav class="bottom-nav" id="bottomNav"></nav>
+<div class="modal" id="entryModal" aria-hidden="true"><div class="modal-sheet"><div class="modal-head"><h3 id="modalTitle">Add record</h3><button class="secondary" id="closeModal">Close</button></div><form id="entryForm"><div id="formFields"></div><div class="form-footer"><button type="button" class="secondary" id="cancelForm">Cancel</button><button type="submit" class="primary">Save record</button></div></form></div></div>
+<div class="modal" id="backupModal" aria-hidden="true"><div class="modal-sheet"><div class="modal-head"><h3>Encrypted backup</h3><button class="secondary" id="closeBackup">Close</button></div><p class="subtle">Backup is encrypted on this device with AES-GCM. Keep the password separately. Losing the password means the backup cannot be recovered.</p><div class="field"><label>Backup password (at least 10 characters)</label><input id="backupPassword" type="password" autocomplete="new-password"></div><button class="primary" id="exportButton">Download encrypted backup</button><div class="field" style="margin-top:18px"><label>Restore from backup file</label><input id="restoreFile" type="file" accept=".tripbackup,application/octet-stream"></div><button class="secondary" id="restoreButton">Restore backup (replaces local data)</button><p class="subtle" id="backupMessage"></p></div></div>
 <script>
-let data={itinerary:[],tickets:[],stays:[],places:[],budget:[],todo:[],emergency:{},hero:null},db,editing=null;
-const schemas={itinerary:[['date','日期','date'],['city','城市','text'],['title','活動／安排','text'],['time','時間','text'],['notes','備註','textarea']],tickets:[['name','文件名稱','text'],['kind','類型','text'],['date','日期','date'],['ref','訂位代碼','text'],['notes','備註','textarea'],['file','上傳 PDF／圖片','file']],stays:[['name','住宿名稱','text'],['city','城市','text'],['address','完整地址','textarea'],['checkin','入住時間','text'],['checkout','退房時間','text'],['access','門鎖密碼／入住方式','textarea'],['wifi','Wi-Fi','text'],['contact','房東聯絡方式','text'],['notes','其他備註','textarea']],places:[['name','地點名稱','text'],['city','城市','text'],['category','分類','text'],['address','地址','textarea'],['url','Google Maps 分享連結','url'],['notes','備註','textarea']],budget:[['date','日期','date'],['name','項目','text'],['category','分類','text'],['amount','金額 GBP','number'],['paid','付款人','text'],['notes','備註','textarea']],todo:[['text','待辦事項','text']]};
-function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open('SpainTravelJournal',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)})}
-function persist(){return new Promise((ok,no)=>{let t=db.transaction('data','readwrite');t.objectStore('data').put(data,'main');t.oncomplete=()=>{render();ok()};t.onerror=()=>no(t.error)})}
-function load(){return new Promise(ok=>{let r=db.transaction('data').objectStore('data').get('main');r.onsuccess=()=>{if(r.result)data={...data,...r.result};ok()};r.onerror=()=>ok()})}
-function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function tab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));scrollTo(0,0)}
-nav.onclick=e=>{let b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)};
-function card(title,body,actions=''){return `<div class="card"><b>${esc(title||'未命名')}</b><div class="small" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:5px">${body||''}</div><div class="actions">${actions}</div></div>`}
-function actions(t,id){return `<button onclick="form('${t}','${id}')">編輯</button><button class="danger" onclick="removeItem('${t}','${id}')">刪除</button>`}
-function render(){for(let t of Object.keys(schemas)){let el=document.getElementById(t+'List');if(!el)continue;el.innerHTML=data[t].length?data[t].map(x=>{if(t==='todo')return `<div class="row"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTodo('${x.id}',this.checked)"><span style="${x.done?'text-decoration:line-through;color:#999':''}">${esc(x.text)}</span><button style="margin-left:auto" onclick="removeItem('todo','${x.id}')">×</button></div>`;let body=Object.entries(x).filter(([k,v])=>!['id','file','name','done'].includes(k)&&v).map(([k,v])=>esc(v)).join('<br>');if(x.file)body+=' <br>附件：'+esc(x.file.name);let extra=x.file?`<button onclick="downloadFile('${x.id}')">下載附件</button>`:'';if(t==='places'&&x.url)extra+=`<button onclick="openMap('${encodeURIComponent(x.url)}')">開啟地圖</button>`;return card(x.name||x.title||x.city||x.text||'記錄',body,extra+actions(t,x.id))}).join(''):'<div class="empty">尚未新增資料</div>'}
-let total=data.budget.reduce((a,x)=>a+Number(x.amount||0),0);document.getElementById('total').textContent=document.getElementById('spentHome').textContent='£'+total.toFixed(2);document.getElementById('share').textContent='£'+(total/2).toFixed(2);document.getElementById('tc').textContent=data.tickets.length;document.getElementById('routeText').textContent=data.itinerary.length?[...new Set(data.itinerary.map(x=>x.city).filter(Boolean))].join(' → '):'Madrid → Seville → Granada → Málaga';let done=data.todo.filter(x=>x.done).length;document.getElementById('progress').textContent=`${done} / ${data.todo.length} 完成`;document.getElementById('emView').textContent=[data.emergency.name,data.emergency.phone,data.emergency.note].filter(Boolean).join(' · ')||'尚未新增';emName.value=data.emergency.name||'';emPhone.value=data.emergency.phone||'';emNote.value=data.emergency.note||'';if(data.hero){heroImg.src=data.hero;hero.classList.add('has')}}
-function form(t,id=null){editing=id;let old=id?data[t].find(x=>x.id===id)||{}:{};formTitle.textContent=(id?'編輯':'新增')+({'itinerary':'行程','tickets':'票券／文件','stays':'住宿','places':'地點','budget':'支出','todo':'待辦'}[t]);formBody.innerHTML=`<form id="f"><div class="twocol">${schemas[t].map(([k,l,type])=>`<div class="${['textarea','file'].includes(type)?'full':''}"><label>${l}</label>${type==='textarea'?`<textarea name="${k}">${esc(old[k]||'')}</textarea>`:`<input name="${k}" type="${type}" ${type==='file'?'accept="application/pdf,image/*"':''} value="${type==='file'?'':esc(old[k]||'')}" ${k==='amount'?'step="0.01"':''}>`}</div>`).join('')}</div><button class="primary">儲存</button></form>`;f.onsubmit=async e=>{e.preventDefault();let x={...old,id:old.id||crypto.randomUUID()};for(let [k] of schemas[t]){let el=f.elements[k];if(el.type==='file'&&el.files[0])x.file={name:el.files[0].name,type:el.files[0].type,data:await readFile(el.files[0])};else if(el.type!=='file')x[k]=el.value.trim()}if(t==='todo')x.done=old.done||false;if(id)data[t][data[t].findIndex(z=>z.id===id)]=x;else data[t].push(x);await persist();closeForm()};modal.classList.add('show')}
-function readFile(f){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
-function closeForm(){modal.classList.remove('show')}
-async function removeItem(t,id){if(confirm('確定刪除？')){data[t]=data[t].filter(x=>x.id!==id);await persist()}}
-async function toggleTodo(id,v){let x=data.todo.find(x=>x.id===id);x.done=v;await persist()}
-function downloadFile(id){let x=data.tickets.find(x=>x.id===id);if(!x?.file)return;let a=document.createElement('a');a.href=x.file.data;a.download=x.file.name;a.click()}
-function openMap(u){let x=decodeURIComponent(u);if(x.startsWith('https://'))window.open(x,'_blank','noopener');else alert('只接受 HTTPS 連結')}
-heroFile.onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert('封面照片請小於 3MB');return}data.hero=await readFile(f);await persist()}
-function b64(a){return btoa(String.fromCharCode(...new Uint8Array(a)))}function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-async function keyFor(p,s){let m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function exportData(){let p=pass.value;if(p.length<10)return alert('密碼至少 10 個字元');try{let s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await keyFor(p,s),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(data))),o={format:'spain-trip-backup-v1',salt:b64(s),iv:b64(iv),data:b64(c)},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/octet-stream'}));a.download='spain-trip-backup.tripbackup';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);alert('已下載加密備份，請將密碼與檔案分開保存')}catch(e){alert('備份失敗：'+e.message)}}
-async function importData(){let f=backupFile.files[0],p=pass.value;if(!f||!p)return alert('請選擇備份檔並輸入密碼');if(!confirm('匯入會取代本機現有資料，確定繼續？'))return;try{let o=JSON.parse(await f.text());if(o.format!=='spain-trip-backup-v1')throw 0;let k=await keyFor(p,unb64(o.salt)),v=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},k,unb64(o.data));data=JSON.parse(new TextDecoder().decode(v));await persist();alert('匯入成功')}catch(e){alert('匯入失敗：密碼錯誤或檔案損壞')}}
-async function saveEmergency(){data.emergency={name:emName.value,phone:emPhone.value,note:emNote.value};await persist();alert('已儲存')}
-async function clearAll(){if(confirm('永久清除這台裝置全部資料？請先備份。')){data={itinerary:[],tickets:[],stays:[],places:[],budget:[],todo:[],emergency:{},hero:null};await persist()}}
-(async()=>{await openDB();await load();render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});})();
-</script></body></html>
+(() => {
+'use strict';
+const DB_NAME='spain-travel-journal-v2', STORE='app', KEY='travel-data';
+const sections=[
+ ['overview','Overview','總覽','⌂'],['itinerary','Itinerary','行程','▦'],['transport','Transport','交通','⇄'],
+ ['stays','Stays','住宿','⌂'],['places','Places','地點','⌖'],['expenses','Expenses','支出','＄'],
+ ['documents','Documents','文件','▤'],['checklist','Checklist','清單','☷'],['settings','Settings','設定','⚙']
+];
+const types={
+ itinerary:{title:'Itinerary item',singular:'行程',fields:[
+  ['date','Date','date',true],['city','City','text',true],['start','Start time','time'],['end','End time','time'],
+  ['kind','Type','select',true,['Activity / sightseeing','Restaurant','Shopping','Free time','Accommodation','Transport connection','Other']],
+  ['title','Activity / plan','text',true],['placeId','Saved place','relatedPlace'],['address','Address','textarea'],['bookingId','Related booking','relatedBooking'],
+  ['priority','Priority','select',false,['Must do','If time allows','Flexible']],['estimatedCost','Estimated cost (EUR)','number'],['notes','Notes','textarea']
+ ]},
+ transport:{title:'Transport booking',singular:'交通',fields:[
+  ['kind','Transport type','select',true,['Flight','Train','Bus','Ferry','Taxi / transfer','Car rental','Other']],
+  ['provider','Operator / provider','text'],['from','Departure','text',true],['to','Arrival','text',true],
+  ['date','Departure date','date',true],['departure','Departure time','time'],['arrivalDate','Arrival date','date'],['arrival','Arrival time','time'],
+  ['terminal','Terminal / platform','text'],['seat','Seat','text'],['bookingRef','Booking reference','text'],['status','Status','select',false,['Booked','Pending','Cancelled','Completed']],
+  ['baggage','Baggage allowance','textarea'],['checkinDeadline','Check-in deadline','datetime-local'],['price','Price','number'],['currency','Currency','select',false,['EUR','GBP','USD']],['documentId','Related document','relatedDocument'],['notes','Notes','textarea']
+ ]},
+ stays:{title:'Accommodation',singular:'住宿',fields:[
+  ['name','Accommodation name','text',true],['city','City','text',true],['address','Full address','textarea',true],['mapUrl','Google Maps link','url'],
+  ['platform','Booking platform','text'],['bookingRef','Reservation number','text'],['status','Status','select',false,['Booked','Pending','Cancelled','Completed']],
+  ['checkinDate','Check-in date','date'],['checkinTime','Check-in time','text'],['checkoutDate','Check-out date','date'],['checkoutTime','Check-out time','text'],
+  ['early','Early check-in / luggage storage','textarea'],['access','Door code / key collection / entry instructions','textarea'],
+  ['wifi','Wi-Fi name and password','text'],['host','Host / accommodation contact','text'],['hostPhone','Contact phone','tel'],
+  ['price','Total price','number'],['currency','Currency','select',false,['EUR','GBP','USD']],['documentId','Booking confirmation','relatedDocument'],['notes','Other notes','textarea']
+ ]},
+ places:{title:'Saved place',singular:'地點',fields:[
+  ['name','Place name','text',true],['city','City','text',true],['category','Category','select',true,['Attraction','Restaurant','Cafe','Shopping','Nature / beach','Nightlife','Essentials','Transport hub','Other']],
+  ['address','Address','textarea'],['mapUrl','Google Maps URL','url'],['website','Website','url'],['hours','Opening hours','text'],
+  ['duration','Estimated visit duration','text'],['cost','Estimated cost','number'],['currency','Currency','select',false,['EUR','GBP','Free']],
+  ['reservation','Reservation required?','select',false,['No','Recommended','Required']],['priority','Priority','select',false,['Must visit','Would like to visit','Optional']],
+  ['visited','Visit status','select',false,['Not visited','Planned','Visited']],['notes','Notes','textarea']
+ ]},
+ expenses:{title:'Expense',singular:'支出',fields:[
+  ['date','Date','date',true],['category','Category','select',true,['Flights','Accommodation','Transport','Food & drinks','Attractions','Shopping','Insurance','Other']],
+  ['description','Description','text',true],['amount','Amount','number',true],['currency','Currency','select',true,['EUR','GBP','USD']],
+  ['paidBy','Paid by','text'],['split','Split','select',false,['Shared equally','Person 1 only','Person 2 only','Custom']],
+  ['payment','Payment method','select',false,['Cash','Card','Online','Other']],['status','Payment status','select',false,['Paid','Pending','Refunded']],
+  ['receiptId','Receipt / related document','relatedDocument'],['notes','Notes','textarea']
+ ]},
+ documents:{title:'Travel document',singular:'文件',fields:[
+  ['name','Document name','text',true],['category','Category','select',true,['Flight ticket','Train / bus ticket','Accommodation confirmation','Restaurant reservation','Insurance','Passport / visa copy','Event ticket','Receipt','Other']],
+  ['date','Relevant date','date'],['provider','Provider','text'],['reference','Booking / confirmation reference','text'],
+  ['status','Status','select',false,['Confirmed','Pending','Cancelled','Expired']],['file','Attach PDF / image','file'],
+  ['notes','Notes','textarea']
+ ]},
+ checklist:{title:'Checklist item',singular:'清單',fields:[
+  ['category','Category','select',true,['Documents','Money','Clothing','Toiletries','Electronics','Health','Before departure','During trip','Other']],
+  ['title','Task / item','text',true],['due','Due date','date'],['priority','Priority','select',false,['Important','Normal','Optional']],
+  ['notes','Notes','textarea']
+ ]}
+};
+let state={itinerary:[],transport:[],stays:[],places:[],expenses:[],documents:[],checklist:[],emergency:[],cover:null,settings:{person1:'Traveller 1',person2:'Traveller 2',notes:''}};
+let db=null, activeType=null, editingId=null, filterText='';
+const $=id=>document.getElementById(id);
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+const fmtDate=d=>{if(!d)return '';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase()};
+const money=(n,c='EUR')=>`${c} ${Number(n||0).toFixed(2)}`;
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>{db=req.result;resolve()};req.onerror=()=>reject(req.error)})}
+function loadState(){return new Promise(resolve=>{const req=db.transaction(STORE,'readonly').objectStore(STORE).get(KEY);req.onsuccess=()=>{if(req.result)state={...state,...req.result};resolve()};req.onerror=()=>resolve()})}
+function persist(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,KEY);tx.oncomplete=()=>{renderAll();resolve()};tx.onerror=()=>reject(tx.error)})}
+function navTo(id){sections.forEach(([key])=>{$('view-'+key).classList.toggle('active',key===id)});document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'})}
+function buildNav(){const make=(target)=>sections.map(([id,en,zh,ico])=>`<button data-view="${id}" class="${id==='overview'?'active':''}"><span>${ico}</span>${target==='bottom'?zh:en}</button>`).join('');$('topNav').innerHTML=make('top');$('bottomNav').innerHTML=make('bottom')}
+function viewHead(title,kicker,button=''){return `<div class="view-head"><div><div class="view-kicker">${kicker}</div><h2 class="view-title">${title}</h2></div>${button}</div>`}
+function panel(title,body){return `<div class="panel"><h3 class="panel-title">${title}</h3>${body}</div>`}
+function empty(label,desc){return `<div class="empty"><strong>${label}</strong>${desc||'No records yet. Add your first item to get started.'}</div>`}
+function buttonAdd(type,label='＋ Add new'){return `<button class="primary" data-add="${type}">${label}</button>`}
+function itemDate(x){return x.date||x.checkinDate||x.due||''}
+function renderOverview(){
+ const total=state.expenses.reduce((s,x)=>s+Number(x.amount||0),0);
+ const count=state.documents.length, tasks=state.checklist.filter(x=>x.done).length;
+ const cities=[...new Set([...state.itinerary.map(x=>x.city),...state.stays.map(x=>x.city)].filter(Boolean))];
+ const next=[...state.transport.map(x=>({...x,_type:'transport',_date:x.date,_name:`${x.from||''} → ${x.to||''}`})),...state.itinerary.map(x=>({...x,_type:'itinerary',_date:x.date,_name:x.title}))].filter(x=>x._date).sort((a,b)=>a._date.localeCompare(b._date))[0];
+ $('view-overview').innerHTML=viewHead('The journey','TRIP OVERVIEW')+
+ `<div class="cards"><div class="metric"><div class="metric-value">${state.itinerary.length}</div><div class="metric-label">PLANNED ITEMS</div></div><div class="metric"><div class="metric-value">${state.transport.length}</div><div class="metric-label">TRANSPORT BOOKINGS</div></div><div class="metric"><div class="metric-value">${count}</div><div class="metric-label">DOCUMENTS SAVED</div></div><div class="metric"><div class="metric-value">${tasks}/${state.checklist.length}</div><div class="metric-label">CHECKLIST COMPLETE</div></div></div>`+
+ panel('Route',`<div class="route-line">${(cities.length?cities:['Madrid','Seville','Granada','Málaga']).map((c,i)=>`${i?'<span class="arrow">→</span>':''}<span>${safe(c)}</span>`).join('')}</div><div class="subtle" style="margin-top:8px">30 December 2026 — 9 January 2027 · 2 travellers</div>`)+
+ `<div class="two-col"><div>${panel('Next on the itinerary',next?`<div class="record"><div class="record-date">${fmtDate(next._date).split(' ')[0]}<small>${fmtDate(next._date).split(' ')[1]||''}</small></div><div class="record-main"><div class="record-title">${safe(next._name||'Travel item')}</div><div class="record-meta">${safe(next._type==='transport'?'Transport booking':'Daily plan')} · ${safe(next.city||next.provider||'')}</div></div></div>`:empty('Nothing scheduled yet','Add transport or daily plans to see your next item here.'))}</div><div>${panel('Travel documents',count?`<div class="record-title">${count} document(s) saved</div><div class="record-meta">Keep tickets and confirmations available offline.</div>`:empty('No documents saved','Add tickets, confirmations and important files.'))}</div></div>`+
+ panel('Quick access',`<div class="three-col">${[['transport','Transport'],['stays','Accommodation'],['places','Places'],['expenses','Expenses'],['documents','Documents'],['checklist','Checklist']].map(([id,n])=>`<button class="secondary" data-view="${id}">${n} →</button>`).join('')}</div>`);
+}
+function searchableRecords(type){const list=state[type]||[];return list.filter(x=>!filterText||JSON.stringify(x).toLowerCase().includes(filterText.toLowerCase()))}
+function recordCard(type,x){
+ const title=x.title||x.name||x.description||x.from&&`${x.from} → ${x.to}`||'Untitled';
+ let details=[];
+ if(x.date)details.push(fmtDate(x.date));if(x.city)details.push(x.city);if(x.start)details.push(x.start+(x.end?'–'+x.end:''));if(x.kind)details.push(x.kind);if(x.status)details.push(x.status);
+ if(type==='transport'&&x.bookingRef)details.push('Ref: '+x.bookingRef);
+ if(type==='stays'){if(x.checkinDate)details.push('Check-in '+fmtDate(x.checkinDate));if(x.checkoutDate)details.push('Check-out '+fmtDate(x.checkoutDate))}
+ if(type==='expenses')details.push(money(x.amount,x.currency));
+ if(type==='documents'&&x.reference)details.push('Ref: '+x.reference);
+ if(type==='places'&&x.category)details.push(x.category);
+ const note=x.address||x.notes||x.provider||x.platform||'';
+ const attachmentAction=(type==='documents'&&x.file)?`<button class="secondary small-button" data-download="${x.id}">Download file</button>`:'';
+ const mapAction=(type==='places'&&x.mapUrl)?`<button class="secondary small-button" data-map="${safe(x.mapUrl)}">Open map</button>`:'';
+ return `<div class="record"><div class="record-main"><div class="record-title">${safe(title)}</div><div class="record-meta">${details.map(safe).join(' · ')}${note?'<br>'+safe(note):''}${x.file?`<br><span class="tag green">ATTACHMENT · ${safe(x.file.name)}</span>`:''}</div></div><div class="record-actions">${attachmentAction}${mapAction}<button class="secondary small-button" data-edit="${type}" data-id="${x.id}">Edit</button><button class="secondary small-button danger" data-delete="${type}" data-id="${x.id}">Delete</button></div></div>`;
+}
+function renderCollection(type,title,kicker,extra=''){
+ const list=searchableRecords(type);
+ const add=buttonAdd(type,'＋ Add');
+ $('view-'+type).innerHTML=viewHead(title,kicker,add)+`<div class="toolbar"><input data-search="${type}" placeholder="Search ${title.toLowerCase()}..." value="${safe(filterText)}"><span class="subtle">${list.length} record(s)</span>${extra}</div><div class="panel"><div class="list">${list.length?list.slice().sort((a,b)=>itemDate(a).localeCompare(itemDate(b))).map(x=>recordCard(type,x)).join(''):empty(`No ${title.toLowerCase()} yet`,'Add a record to keep everything in one place.')}</div></div>`;
+}
+function renderItinerary(){
+ const list=searchableRecords('itinerary').slice().sort((a,b)=>(a.date+' '+a.start).localeCompare(b.date+' '+b.start));
+ $('view-itinerary').innerHTML=viewHead('Daily itinerary','DAY BY DAY',buttonAdd('itinerary','＋ Add item'))+
+ `<div class="toolbar"><input data-search="itinerary" placeholder="Search activities, cities..." value="${safe(filterText)}"><span class="subtle">${list.length} item(s)</span></div>`+
+ (list.length?Object.entries(list.reduce((o,x)=>{(o[x.date||'Unscheduled']??=[]).push(x);return o},{})).map(([date,items])=>panel(date==='Unscheduled'?date:fmtDate(date),`<div class="list">${items.map(x=>recordCard('itinerary',x)).join('')}</div>`)).join(''):panel('Your days',empty('No plans added','Add activities, restaurants, free time and travel connections.')));
+}
+function renderExpenses(){
+ const currencies=[...new Set(state.expenses.map(x=>x.currency||'EUR'))];
+ const summaries=currencies.map(c=>`${safe(c)} ${state.expenses.filter(x=>(x.currency||'EUR')===c).reduce((s,x)=>s+Number(x.amount||0),0).toFixed(2)}`).join(' · ')||'No expenses recorded';
+ renderCollection('expenses','Expenses','BUDGET & SPENDING',`<span class="subtle">${summaries}</span>`);
+}
+function renderChecklist(){
+ const list=searchableRecords('checklist'),done=state.checklist.filter(x=>x.done).length,pct=state.checklist.length?done/state.checklist.length*100:0;
+ $('view-checklist').innerHTML=viewHead('Travel checklist','PREPARATION & TO-DOS',buttonAdd('checklist','＋ Add item'))+
+ `<div class="panel"><div class="subtle">${done} of ${state.checklist.length} completed</div><div class="progress"><span style="width:${pct}%"></span></div>${list.length?list.map(x=>`<div class="check-row ${x.done?'done':''}"><input type="checkbox" data-check="${x.id}" ${x.done?'checked':''}><div style="flex:1"><div class="check-text">${safe(x.title)}</div><div class="record-meta">${safe(x.category)} ${x.due?'· Due '+fmtDate(x.due):''}</div></div><button class="secondary small-button" data-edit="checklist" data-id="${x.id}">Edit</button><button class="secondary small-button danger" data-delete="checklist" data-id="${x.id}">×</button></div>`).join(''):empty('Your checklist is clear','Add packing, document and departure reminders.')}</div>`+
+ `<div class="panel"><h3 class="panel-title">Emergency contacts</h3><button class="secondary" data-add="emergency">＋ Add contact</button><div class="list">${state.emergency.map(x=>`<div class="record"><div class="record-main"><b>${safe(x.name)}</b><div class="record-meta">${safe(x.relationship||'')} · ${safe(x.phone||'')}<br>${safe(x.notes||'')}</div></div><button class="secondary small-button" data-edit="emergency" data-id="${x.id}">Edit</button><button class="secondary small-button danger" data-delete="emergency" data-id="${x.id}">×</button></div>`).join('')}</div></div>`;
+}
+function renderSettings(){
+ $('view-settings').innerHTML=viewHead('Settings & backup','LOCAL DATA & PRIVACY')+
+ panel('Travellers',`<div class="form-grid"><div class="field"><label>Traveller 1</label><input id="person1" value="${safe(state.settings.person1||'')}"></div><div class="field"><label>Traveller 2</label><input id="person2" value="${safe(state.settings.person2||'')}"></div><div class="field full"><label>Important trip notes</label><textarea id="tripNotes">${safe(state.settings.notes||'')}</textarea></div></div><button class="primary" id="saveSettings">Save settings</button>`)+
+ panel('Encrypted backup',`<p class="subtle">Export a password-encrypted backup file. Use the same password to restore it on another device. This is manual transfer, not cloud sync.</p><button class="primary" id="openBackup">Open backup & restore</button>`)+
+ panel('Privacy & storage',`<div class="record-meta">• No paid APIs, paid database, analytics or third-party login.<br>• No credit card or automatic billing.<br>• Records and attachments are stored in this browser on this device.<br>• The GitHub Pages website URL is public; local records are not uploaded.<br>• Browser data can be cleared. Export backups regularly.<br>• Local browser data is not encrypted at rest. Use a device passcode and avoid shared devices.</div><button class="secondary danger" id="clearData" style="margin-top:12px">Clear all local travel data</button>`);
+}
+function renderAll(){
+ renderOverview();renderItinerary();renderCollection('transport','Transport','FLIGHTS, TRAINS & TRANSFERS');renderCollection('stays','Accommodation','WHERE YOU STAY');renderCollection('places','Places','SAVED LOCATIONS');renderExpenses();renderCollection('documents','Documents','TICKETS & CONFIRMATIONS');renderChecklist();
+ if($('view-settings').classList.contains('active'))renderSettings();
+}
+function selectOptions(options,value){return `<option value="">Select...</option>${options.map(o=>`<option ${o===value?'selected':''}>${safe(o)}</option>`).join('')}`}
+function relatedOptions(type,value){const arr=state[type]||[];return `<option value="">None</option>${arr.map(x=>`<option value="${x.id}" ${x.id===value?'selected':''}>${safe(x.name||x.title||x.reference||'Record')}</option>`).join('')}`}
+function makeField(field,old){
+ const [key,label,type,required,opts]=field;const val=old[key]??'';let control='';
+ if(type==='textarea')control=`<textarea name="${key}" ${required?'required':''}>${safe(val)}</textarea>`;
+ else if(type==='select')control=`<select name="${key}" ${required?'required':''}>${selectOptions(opts,val)}</select>`;
+ else if(type==='relatedPlace')control=`<select name="${key}">${relatedOptions('places',val)}</select>`;
+ else if(type==='relatedBooking')control=`<select name="${key}">${relatedOptions('transport',val)}</select>`;
+ else if(type==='relatedDocument')control=`<select name="${key}">${relatedOptions('documents',val)}</select>`;
+ else if(type==='file')control=`<input type="file" name="${key}" accept="application/pdf,image/*">`;
+ else control=`<input type="${type}" name="${key}" value="${safe(val)}" ${required?'required':''} ${type==='number'?'step="0.01" min="0"':''}>`;
+ return `<div class="field ${type==='textarea'?'full':''}"><label>${label}${required?' *':''}</label>${control}</div>`;
+}
+function openEntryForm(type,id=null){
+ activeType=type;editingId=id;const old=id?((type==='emergency'?state.emergency:state[type])||[]).find(x=>x.id===id)||{}:{};
+ let fields=type==='emergency'?[['name','Contact name','text',true],['relationship','Relationship','text'],['phone','Phone number','tel'],['email','Email','email'],['notes','Notes','textarea']]:types[type].fields;
+ $('modalTitle').textContent=(id?'Edit ':'Add ')+(types[type]?.title||'Emergency contact');
+ $('formFields').innerHTML=`<div class="form-grid">${fields.map(f=>makeField(f,old)).join('')}</div><div class="form-hint">Fields marked * are required. You can add more details later.</div>`;
+ $('entryModal').classList.add('open');$('entryModal').setAttribute('aria-hidden','false');
+}
+function closeEntryForm(){$('entryModal').classList.remove('open');$('entryModal').setAttribute('aria-hidden','true');$('entryForm').reset();activeType=null;editingId=null}
+async function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,size:file.size,data:r.result});r.onerror=()=>reject(r.error);r.readAsDataURL(file)})}
+async function saveEntry(ev){
+ ev.preventDefault();const type=activeType;if(!type)return;const fields=type==='emergency'?[['name'],['relationship'],['phone'],['email'],['notes']]:types[type].fields;
+ const fd=new FormData($('entryForm'));const old=editingId?((type==='emergency'?state.emergency:state[type])||[]).find(x=>x.id===editingId)||{}:{};
+ const item={...old,id:old.id||uid(),createdAt:old.createdAt||new Date().toISOString()};
+ for(const [key] of fields){const val=fd.get(key);if(key==='file'){if(val&&val.size){if(val.size>12*1024*1024){alert('Each attachment must be 12 MB or smaller.');return}item.file=await readFile(val)}}
+ else item[key]=typeof val==='string'?val.trim():val}
+ if(type==='checklist')item.done=old.done||false;
+ const arr=type==='emergency'?state.emergency:state[type];if(editingId){const i=arr.findIndex(x=>x.id===editingId);if(i>=0)arr[i]=item}else arr.push(item);
+ await persist();closeEntryForm();
+}
+async function deleteEntry(type,id){if(!confirm('Delete this record?'))return;const arr=type==='emergency'?state.emergency:state[type];const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1);await persist()}
+async function downloadDoc(id){const x=state.documents.find(r=>r.id===id);if(!x?.file)return;const a=document.createElement('a');a.href=x.file.data;a.download=x.file.name;a.click()}
+function openMap(url){if(!url)return;try{const u=new URL(url);if(u.protocol==='https:')window.open(u.href,'_blank','noopener');else alert('Only HTTPS links are allowed.')}catch{alert('Please enter a valid URL.')}}
+function renderCover(){if(state.cover){$('coverImage').src=state.cover;$('cover').classList.add('has-image')}}
+function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function deriveKey(password,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function exportBackup(){const password=$('backupPassword').value;if(password.length<10){$('backupMessage').textContent='Password must be at least 10 characters.';return}try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(state)));const pack={format:'spain-travel-journal-v2',salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)};const blob=new Blob([JSON.stringify(pack)],{type:'application/octet-stream'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='spain-travel-journal-backup.tripbackup';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('backupMessage').textContent='Encrypted backup downloaded.'}catch(e){$('backupMessage').textContent='Backup failed: '+e.message}}
+async function restoreBackup(){const f=$('restoreFile').files[0],password=$('backupPassword').value;if(!f||!password){$('backupMessage').textContent='Choose a backup file and enter its password.';return}if(!confirm('Restore replaces all current local travel records. Export a backup first. Continue?'))return;try{const p=JSON.parse(await f.text());if(p.format!=='spain-travel-journal-v2')throw Error('Unsupported backup version');const key=await deriveKey(password,unb64(p.salt)),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.iv)},key,unb64(p.ciphertext));state=JSON.parse(new TextDecoder().decode(plain));await persist();$('backupMessage').textContent='Backup restored successfully.'}catch(e){$('backupMessage').textContent='Restore failed. Check the password and backup file.'}}
+function openBackup(){$('backupModal').classList.add('open')}
+function closeBackup(){$('backupModal').classList.remove('open')}
+async function clearAll(){if(!confirm('Permanently clear all local travel data on this device? Make sure you have a backup.'))return;state={itinerary:[],transport:[],stays:[],places:[],expenses:[],documents:[],checklist:[],emergency:[],cover:null,settings:{person1:'Traveller 1',person2:'Traveller 2',notes:''}};await persist();$('cover').classList.remove('has-image');$('coverImage').removeAttribute('src')}
+function handleClick(e){
+ const view=e.target.closest('[data-view]');if(view){navTo(view.dataset.view);return}
+ const add=e.target.closest('[data-add]');if(add){openEntryForm(add.dataset.add);return}
+ const edit=e.target.closest('[data-edit]');if(edit){openEntryForm(edit.dataset.edit,edit.dataset.id);return}
+ const del=e.target.closest('[data-delete]');if(del){deleteEntry(del.dataset.delete,del.dataset.id);return}
+ const check=e.target.closest('[data-check]');if(check){const x=state.checklist.find(r=>r.id===check.dataset.check);if(x){x.done=check.checked;persist()}return}
+ const openDoc=e.target.closest('[data-download]');if(openDoc){downloadDoc(openDoc.dataset.download);return}
+ const map=e.target.closest('[data-map]');if(map){openMap(map.dataset.map);return}
+ if(e.target.id==='openBackup'||e.target.id==='quickBackup')openBackup();
+ if(e.target.id==='clearData')clearAll();
+ if(e.target.id==='saveSettings'){state.settings.person1=$('person1').value;state.settings.person2=$('person2').value;state.settings.notes=$('tripNotes').value;persist();alert('Settings saved.')}
+}
+function handleInput(e){const t=e.target;if(t.matches('[data-search]')){filterText=t.value;const id=t.dataset.search;if(id==='itinerary')renderItinerary();else if(id==='expenses')renderExpenses();else renderCollection(id,({transport:'Transport',stays:'Accommodation',places:'Places',documents:'Documents'}[id]||id),'');const el=document.querySelector(`[data-search="${id}"]`);if(el){el.focus();el.setSelectionRange(filterText.length,filterText.length)}}}
+function setup(){
+ buildNav();document.addEventListener('click',handleClick);document.addEventListener('input',handleInput);
+ $('entryForm').addEventListener('submit',saveEntry);$('closeModal').addEventListener('click',closeEntryForm);$('cancelForm').addEventListener('click',closeEntryForm);
+ $('closeBackup').addEventListener('click',closeBackup);$('exportButton').addEventListener('click',exportBackup);$('restoreButton').addEventListener('click',restoreBackup);
+ $('coverUpload').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>4*1024*1024){alert('Please choose a cover image under 4 MB.');return}const file=await readFile(f);state.cover=file.data;await persist();renderCover()});
+ $('connectionStatus').textContent=navigator.onLine?'LOCAL DATA · ONLINE':'LOCAL DATA · OFFLINE';
+ window.addEventListener('online',()=>$('connectionStatus').textContent='LOCAL DATA · ONLINE');window.addEventListener('offline',()=>$('connectionStatus').textContent='LOCAL DATA · OFFLINE');
+}
+(async()=>{try{setup();await openDB();await loadState();renderAll();renderCover();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});}catch(e){console.error(e);alert('The local database could not be opened. Please use a current browser with site storage enabled.')}})();
+})();
+</script>
+</body></html>
